@@ -47,6 +47,15 @@ streamlit run app/app.py
 | Decision Tree | 131,903.51 | 223,154.20 | 0.8844 |
 | Random Forest | 116,835.45 | 195,151.09 | 0.9116 |
 
+### Random 80/20 Split
+
+| Model | MAE | RMSE | R² |
+| --- | ---: | ---: | ---: |
+| Baseline | 91,454.44 | 162,329.93 | 0.9182 |
+| Linear Regression | 72,203.41 | 113,996.77 | 0.9597 |
+| Decision Tree | 76,822.61 | 157,197.43 | 0.9233 |
+| Random Forest | 63,301.37 | 130,300.73 | 0.9473 |
+
 ## Project Structure
 
 ```text
