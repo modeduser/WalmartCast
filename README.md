@@ -70,3 +70,14 @@ WalmartCast/
     model.joblib       # Trained production pipeline (Linear Regression)
     results.json       # Model evaluation metrics, test predictions & feature importance
 ```
+
+## Dataset Features
+
+- `Store`: Store identifier (1–45)
+- `Date`: Week ending date (`DD-MM-YYYY`)
+- `Weekly_Sales`: Total weekly sales revenue for the store (target variable)
+- `Holiday_Flag`: Binary indicator (`1` for major holiday weeks, `0` otherwise)
+- `Temperature`: Average regional temperature (°F)
+- `Fuel_Price`: Regional fuel price (USD/gallon)
+- `CPI`: Consumer Price Index
+- `Unemployment`: Regional unemployment rate (%)
