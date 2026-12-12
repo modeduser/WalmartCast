@@ -29,6 +29,15 @@ streamlit run app/app.py
 - **Model Benchmark**: Compare Baseline, Linear Regression, Decision Tree, and Random Forest metrics across evaluation splits.
 - **Store Insights**: Explore store-level historical sales trends and seasonal patterns.
 
+## Model Performance (Standard Split)
+
+| Model | MAE | RMSE | R² |
+| --- | ---: | ---: | ---: |
+| Baseline | 69,232.34 | 102,107.59 | 0.9634 |
+| Linear Regression | 69,831.71 | 98,689.20 | 0.9658 |
+| Decision Tree | 79,994.81 | 110,601.86 | 0.9570 |
+| Random Forest | 65,099.07 | 93,617.30 | 0.9692 |
+
 ## Project Structure
 
 ```text
