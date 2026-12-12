@@ -23,6 +23,12 @@ pip install -r requirements.txt
 streamlit run app/app.py
 ```
 
+## Dashboard Tabs
+
+- **Forecast & Simulator**: Adjust store, date, holiday flag, and macroeconomic sliders to simulate weekly sales.
+- **Model Benchmark**: Compare Baseline, Linear Regression, Decision Tree, and Random Forest metrics across evaluation splits.
+- **Store Insights**: Explore store-level historical sales trends and seasonal patterns.
+
 ## Project Structure
 
 ```text
