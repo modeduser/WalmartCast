@@ -38,6 +38,15 @@ streamlit run app/app.py
 | Decision Tree | 79,994.81 | 110,601.86 | 0.9570 |
 | Random Forest | 65,099.07 | 93,617.30 | 0.9692 |
 
+### Holiday-Season Split
+
+| Model | MAE | RMSE | R² |
+| --- | ---: | ---: | ---: |
+| Baseline | 175,766.95 | 303,260.95 | 0.7865 |
+| Linear Regression | 121,066.38 | 188,501.50 | 0.9175 |
+| Decision Tree | 131,903.51 | 223,154.20 | 0.8844 |
+| Random Forest | 116,835.45 | 195,151.09 | 0.9116 |
+
 ## Project Structure
 
 ```text
