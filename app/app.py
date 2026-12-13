@@ -407,6 +407,7 @@ def load_pipeline():
 
 @st.cache_data
 def load_results_data():
+    """Load precomputed benchmark metrics, feature importances, and test predictions."""
     candidates = ["app/results.json", "results.json"]
     for path in candidates:
         if os.path.exists(path):
