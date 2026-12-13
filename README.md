@@ -63,7 +63,12 @@ WalmartCast/
   WalmartCast.ipynb    # Complete end-to-end data cleaning, EDA, and model pipeline
   requirements.txt     # Python dependencies
   README.md            # Quick start guide
+  CHANGELOG.md         # Project milestone history
+  CONTRIBUTING.md      # Local setup and verification guide
   .gitignore           # Ignored files and caches
+  .gitattributes       # Line-ending normalization rules
+  .streamlit/
+    config.toml        # Streamlit light theme and server configuration
   app/
     app.py             # Streamlit web application
     Walmart.csv        # Historical dataset
