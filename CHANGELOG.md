@@ -2,6 +2,11 @@
 
 All notable changes to the WalmartCast project are documented in this file.
 
+## [2026-12-12]
+- Expanded `README.md` with dashboard tab overview, dataset schema, and benchmark tables.
+- Added docstrings to cached data/model loaders in `app/app.py`.
+- Updated `.gitignore`, `.gitattributes`, and `.streamlit/config.toml` theme comments.
+
 ## [2026-10-26]
 - Redesigned Streamlit dashboard with a light theme and cleaner layout (`app/app.py`, `.streamlit/config.toml`).
 
