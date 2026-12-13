@@ -384,6 +384,7 @@ def apply_chart_style(fig, height=360, show_legend=True):
 # -----------------------------------------------------------------------------
 @st.cache_data
 def load_dataset():
+    """Load Walmart.csv and derive calendar features (Year, Month, WeekOfYear, Quarter)."""
     candidates = ["app/Walmart.csv", "Walmart.csv", "../app/Walmart.csv"]
     for path in candidates:
         if os.path.exists(path):
