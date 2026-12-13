@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to the WalmartCast project are documented in this file.
+
+## [2026-10-26]
+- Redesigned Streamlit dashboard with a light theme and cleaner layout (`app/app.py`, `.streamlit/config.toml`).
+
+## [2026-10-25]
+- Restructured repository into a minimal lab format with a single notebook (`WalmartCast.ipynb`) and unified app (`app/app.py`).
+
+## [2026-10-23]
+- Initial repository setup with dataset (`app/Walmart.csv`), trained model (`app/model.joblib`), and benchmark results (`app/results.json`).
