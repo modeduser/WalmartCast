@@ -1,11 +1,13 @@
+# WalmartCast Light Mode Theme Configuration
 [theme]
 base = "light"
-primaryColor = "#0071DC"
-backgroundColor = "#F8FAFC"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F172A"
+primaryColor = "#0071DC"              # Walmart brand blue
+backgroundColor = "#F8FAFC"           # Slate-50 page background
+secondaryBackgroundColor = "#FFFFFF"  # Card and input surface
+textColor = "#0F172A"                 # Slate-900 primary text
 font = "sans serif"
 
+# Headless server defaults for local and hosted deployments
 [server]
 headless = true
 enableCORS = false
