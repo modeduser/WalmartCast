@@ -398,6 +398,7 @@ def load_dataset():
 
 @st.cache_resource
 def load_pipeline():
+    """Load the serialized scikit-learn forecasting pipeline from disk."""
     candidates = ["app/model.joblib", "model.joblib"]
     for path in candidates:
         if os.path.exists(path):
