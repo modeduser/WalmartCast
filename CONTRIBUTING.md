@@ -1,0 +1,21 @@
+# Contributing to WalmartCast
+
+## Local Development Setup
+
+1. Create and activate a Python virtual environment.
+2. Install pinned dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Verify Python syntax and launch the Streamlit app:
+
+```bash
+python -m py_compile app/app.py
+streamlit run app/app.py
+```
+
+## Updating Benchmarks
+
+Re-run `WalmartCast.ipynb` whenever model parameters or preprocessing steps change, then export updated `app/model.joblib` and `app/results.json`.
