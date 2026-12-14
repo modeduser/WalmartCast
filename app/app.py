@@ -415,6 +415,11 @@ def load_results_data():
                 return json.load(f)
     raise FileNotFoundError("Could not locate results.json")
 
+FEATURE_COLS = [
+    "Store", "Holiday_Flag", "Temperature", "Fuel_Price",
+    "CPI", "Unemployment", "Year", "Month", "WeekOfYear", "Quarter",
+]
+
 df = load_dataset()
 model = load_pipeline()
 results = load_results_data()
@@ -558,12 +563,7 @@ with tab_forecast:
             "Quarter": sel_dt.quarter
         }])
         
-        feature_cols = [
-            "Store", "Holiday_Flag", "Temperature", "Fuel_Price",
-            "CPI", "Unemployment", "Year", "Month", "WeekOfYear", "Quarter"
-        ]
-        
-        predicted_sales = float(model.predict(input_data[feature_cols])[0])
+        predicted_sales = float(model.predict(input_data[FEATURE_COLS])[0])
         store_avg_sales = float(store_records["Weekly_Sales"].mean())
         actual_sales = float(hist_row["Weekly_Sales"])
         
