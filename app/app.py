@@ -419,6 +419,7 @@ FEATURE_COLS = [
     "Store", "Holiday_Flag", "Temperature", "Fuel_Price",
     "CPI", "Unemployment", "Year", "Month", "WeekOfYear", "Quarter",
 ]
+MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 df = load_dataset()
 model = load_pipeline()
@@ -873,8 +874,7 @@ with tab_insights:
     with col_ins2:
         # Monthly Seasonality
         monthly_sales = df.groupby("Month")["Weekly_Sales"].mean().reset_index()
-        month_labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-        monthly_sales["MonthName"] = monthly_sales["Month"].apply(lambda m: month_labels[m - 1])
+        monthly_sales["MonthName"] = monthly_sales["Month"].apply(lambda m: MONTH_LABELS[m - 1])
         
         fig_month = go.Figure()
         fig_month.add_trace(go.Bar(
