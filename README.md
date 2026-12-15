@@ -67,8 +67,11 @@ WalmartCast/
   CONTRIBUTING.md      # Local setup and verification guide
   .gitignore           # Ignored files and caches
   .gitattributes       # Line-ending normalization rules
+  .editorconfig        # Editor formatting defaults
   .streamlit/
     config.toml        # Streamlit light theme and server configuration
+  docs/
+    ARCHITECTURE.md    # Pipeline and Streamlit app architecture notes
   app/
     app.py             # Streamlit web application
     Walmart.csv        # Historical dataset
