@@ -20,3 +20,8 @@ streamlit run app/app.py
 
 Re-run `WalmartCast.ipynb` whenever model parameters or preprocessing steps change, then export updated `app/model.joblib` and `app/results.json`.
 
+## Style & Reference
+
+- Formatting defaults are defined in `.editorconfig`.
+- See `docs/ARCHITECTURE.md` for data flow and Streamlit caching details.
+
