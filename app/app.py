@@ -420,6 +420,7 @@ FEATURE_COLS = [
     "CPI", "Unemployment", "Year", "Month", "WeekOfYear", "Quarter",
 ]
 MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+SPLIT_COLORS = [("Standard", "#0071DC"), ("Holiday-season", "#F59E0B")]
 
 df = load_dataset()
 model = load_pipeline()
@@ -732,7 +733,7 @@ with tab_models:
     
     with col_m1:
         fig_r2 = go.Figure()
-        for eval_name, color in [("Standard", "#0071DC"), ("Holiday-season", "#F59E0B")]:
+        for eval_name, color in SPLIT_COLORS:
             sub = eval_chart_df[eval_chart_df["Evaluation"] == eval_name]
             fig_r2.add_trace(go.Bar(
                 x=sub["Model"], y=sub["R2"], name=eval_name, marker_color=color,
@@ -744,7 +745,7 @@ with tab_models:
         
     with col_m2:
         fig_rmse = go.Figure()
-        for eval_name, color in [("Standard", "#0071DC"), ("Holiday-season", "#F59E0B")]:
+        for eval_name, color in SPLIT_COLORS:
             sub = eval_chart_df[eval_chart_df["Evaluation"] == eval_name]
             fig_rmse.add_trace(go.Bar(
                 x=sub["Model"], y=sub["RMSE"], name=eval_name, marker_color=color,
@@ -756,7 +757,7 @@ with tab_models:
         
     with col_m3:
         fig_mae = go.Figure()
-        for eval_name, color in [("Standard", "#0071DC"), ("Holiday-season", "#F59E0B")]:
+        for eval_name, color in SPLIT_COLORS:
             sub = eval_chart_df[eval_chart_df["Evaluation"] == eval_name]
             fig_mae.add_trace(go.Bar(
                 x=sub["Model"], y=sub["MAE"], name=eval_name, marker_color=color,
