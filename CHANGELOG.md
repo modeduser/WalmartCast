@@ -2,6 +2,12 @@
 
 All notable changes to the WalmartCast project are documented in this file.
 
+## [2026-12-14]
+- Added `.editorconfig` for consistent formatting across Python, Markdown, JSON, and TOML files.
+- Added `docs/ARCHITECTURE.md` documenting data flow, artifacts, and Streamlit caching.
+- Extracted `FEATURE_COLS`, `MONTH_LABELS`, and `SPLIT_COLORS` constants in `app/app.py`.
+- Cross-linked architecture, contributing, and changelog docs from `README.md` and `CONTRIBUTING.md`.
+
 ## [2026-12-12]
 - Expanded `README.md` with dashboard tab overview, dataset schema, and benchmark tables.
 - Added docstrings to cached data/model loaders in `app/app.py`.
