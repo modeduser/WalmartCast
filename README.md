@@ -89,3 +89,9 @@ WalmartCast/
 - `Fuel_Price`: Regional fuel price (USD/gallon)
 - `CPI`: Consumer Price Index
 - `Unemployment`: Regional unemployment rate (%)
+
+## Further Documentation
+
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
