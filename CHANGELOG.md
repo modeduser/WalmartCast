@@ -2,6 +2,12 @@
 
 All notable changes to the WalmartCast project are documented in this file.
 
+## [2026-12-30]
+- Added `docs/DATA_DICTIONARY.md` and `docs/DEPLOYMENT.md`.
+- Added `scripts/verify_artifacts.py` for automated artifact and sample-inference checks.
+- Refactored `app/app.py` to extract `PRIMARY_BLUE`, `SLATE_BAR`, and `build_feature_frame()`.
+- Updated `README.md` and `CONTRIBUTING.md` with new docs and verification instructions.
+
 ## [2026-12-14]
 - Added `.editorconfig` for consistent formatting across Python, Markdown, JSON, and TOML files.
 - Added `docs/ARCHITECTURE.md` documenting data flow, artifacts, and Streamlit caching.
