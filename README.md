@@ -72,6 +72,10 @@ WalmartCast/
     config.toml        # Streamlit light theme and server configuration
   docs/
     ARCHITECTURE.md    # Pipeline and Streamlit app architecture notes
+    DATA_DICTIONARY.md # Dataset columns and derived calendar features
+    DEPLOYMENT.md      # Local and Streamlit Community Cloud notes
+  scripts/
+    verify_artifacts.py # Artifact loading and sample inference check
   app/
     app.py             # Streamlit web application
     Walmart.csv        # Historical dataset
@@ -93,5 +97,7 @@ WalmartCast/
 ## Further Documentation
 
 - [Architecture Overview](docs/ARCHITECTURE.md)
+- [Data Dictionary](docs/DATA_DICTIONARY.md)
+- [Deployment Notes](docs/DEPLOYMENT.md)
 - [Contributing Guide](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
