@@ -426,6 +426,24 @@ FEATURE_COLS = [
 MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 SPLIT_COLORS = [("Standard", PRIMARY_BLUE), ("Holiday-season", "#F59E0B")]
 
+
+def build_feature_frame(store_id, is_holiday, temperature, fuel_price, cpi, unemployment, target_dt):
+    """Build an ordered single-row feature DataFrame for pipeline inference."""
+    row = {
+        "Store": store_id,
+        "Holiday_Flag": int(is_holiday),
+        "Temperature": temperature,
+        "Fuel_Price": fuel_price,
+        "CPI": cpi,
+        "Unemployment": unemployment,
+        "Year": target_dt.year,
+        "Month": target_dt.month,
+        "WeekOfYear": int(target_dt.isocalendar().week),
+        "Quarter": target_dt.quarter,
+    }
+    return pd.DataFrame([row])[FEATURE_COLS]
+
+
 df = load_dataset()
 model = load_pipeline()
 results = load_results_data()
@@ -556,20 +574,11 @@ with tab_forecast:
     # --- Right: Forecast Results & Trend Chart ---
     with col_pred:
         # Prepare input features
-        input_data = pd.DataFrame([{
-            "Store": store_id,
-            "Holiday_Flag": int(is_holiday),
-            "Temperature": temperature,
-            "Fuel_Price": fuel_price,
-            "CPI": cpi,
-            "Unemployment": unemployment,
-            "Year": sel_dt.year,
-            "Month": sel_dt.month,
-            "WeekOfYear": int(sel_dt.isocalendar().week),
-            "Quarter": sel_dt.quarter
-        }])
+        input_data = build_feature_frame(
+            store_id, is_holiday, temperature, fuel_price, cpi, unemployment, sel_dt
+        )
         
-        predicted_sales = float(model.predict(input_data[FEATURE_COLS])[0])
+        predicted_sales = float(model.predict(input_data)[0])
         store_avg_sales = float(store_records["Weekly_Sales"].mean())
         actual_sales = float(hist_row["Weekly_Sales"])
         
