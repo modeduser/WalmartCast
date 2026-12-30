@@ -19,3 +19,8 @@
 - `Month`: Month number (`1`–`12`)
 - `WeekOfYear`: ISO week number (`1`–`53`)
 - `Quarter`: Calendar quarter (`1`–`4`)
+
+## Holiday Weeks (`Holiday_Flag = 1`)
+
+Holiday surge indicators cover the four major US retail holiday weeks in the dataset: Super Bowl, Labor Day, Thanksgiving, and Christmas.
+
