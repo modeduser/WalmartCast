@@ -323,6 +323,10 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 
+PRIMARY_BLUE = "#0071DC"
+SLATE_BAR = "#CBD5E1"
+
+
 # -----------------------------------------------------------------------------
 # UNIFIED PLOTLY LIGHT THEME
 # -----------------------------------------------------------------------------
@@ -365,14 +369,14 @@ def apply_chart_style(fig, height=360, show_legend=True):
     fig.update_xaxes(
         showgrid=True,
         gridcolor="#F1F5F9",
-        linecolor="#CBD5E1",
+        linecolor=SLATE_BAR,
         tickfont=dict(color="#64748B", size=10),
         title_font=dict(color="#334155", size=11)
     )
     fig.update_yaxes(
         showgrid=True,
         gridcolor="#F1F5F9",
-        linecolor="#CBD5E1",
+        linecolor=SLATE_BAR,
         tickfont=dict(color="#64748B", size=10),
         title_font=dict(color="#334155", size=11)
     )
@@ -420,7 +424,7 @@ FEATURE_COLS = [
     "CPI", "Unemployment", "Year", "Month", "WeekOfYear", "Quarter",
 ]
 MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-SPLIT_COLORS = [("Standard", "#0071DC"), ("Holiday-season", "#F59E0B")]
+SPLIT_COLORS = [("Standard", PRIMARY_BLUE), ("Holiday-season", "#F59E0B")]
 
 df = load_dataset()
 model = load_pipeline()
@@ -622,7 +626,7 @@ with tab_forecast:
             y=store_records["Weekly_Sales"],
             mode="lines",
             name="Historical Sales",
-            line=dict(color="#0071DC", width=2),
+            line=dict(color=PRIMARY_BLUE, width=2),
             hovertemplate="<b>Date:</b> %{x|%Y-%m-%d}<br><b>Sales:</b> $%{y:,.0f}<extra></extra>"
         ))
         
@@ -797,7 +801,7 @@ with tab_models:
             ))
             fig_avp.add_trace(go.Scatter(
                 x=filtered_preds["Date"], y=filtered_preds["Linear"],
-                mode="lines", name="Linear Regression", line=dict(color="#0071DC", width=2, dash="dash")
+                mode="lines", name="Linear Regression", line=dict(color=PRIMARY_BLUE, width=2, dash="dash")
             ))
             fig_avp.add_trace(go.Scatter(
                 x=filtered_preds["Date"], y=filtered_preds["Tree"],
@@ -825,7 +829,7 @@ with tab_models:
                 x=fi_df["importance"],
                 y=fi_df["feature"],
                 orientation="h",
-                marker=dict(color=["#0071DC" if f == "Store" else "#CBD5E1" for f in fi_df["feature"]]),
+                marker=dict(color=[PRIMARY_BLUE if f == "Store" else SLATE_BAR for f in fi_df["feature"]]),
                 text=[f"{v:.4f}" for v in fi_df["importance"]],
                 textposition="outside"
             ))
@@ -859,7 +863,7 @@ with tab_insights:
         fig_hol.add_trace(go.Bar(
             x=hol_stats["Type"],
             y=hol_stats["mean"],
-            marker_color=["#CBD5E1", "#0071DC"],
+            marker_color=[SLATE_BAR, PRIMARY_BLUE],
             text=[f"${v:,.0f}" for v in hol_stats["mean"]],
             textposition="auto"
         ))
@@ -881,7 +885,7 @@ with tab_insights:
         fig_month.add_trace(go.Bar(
             x=monthly_sales["MonthName"],
             y=monthly_sales["Weekly_Sales"],
-            marker_color=["#0071DC" if m in [11, 12] else "#CBD5E1" for m in monthly_sales["Month"]],
+            marker_color=[PRIMARY_BLUE if m in [11, 12] else SLATE_BAR for m in monthly_sales["Month"]],
             text=[f"${v/1e3:.0f}k" for v in monthly_sales["Weekly_Sales"]],
             textposition="auto"
         ))
@@ -912,7 +916,7 @@ with tab_insights:
         x=top_bottom["Weekly_Sales"],
         y=top_bottom["StoreLabel"],
         orientation="h",
-        marker=dict(color=["#CBD5E1" if g == "Bottom 5" else "#0071DC" for g in top_bottom["Group"]]),
+        marker=dict(color=[SLATE_BAR if g == "Bottom 5" else PRIMARY_BLUE for g in top_bottom["Group"]]),
         text=[f"${v:,.0f}" for v in top_bottom["Weekly_Sales"]],
         textposition="outside"
     ))
