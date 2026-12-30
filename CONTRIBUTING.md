@@ -9,10 +9,11 @@
 pip install -r requirements.txt
 ```
 
-3. Verify Python syntax and launch the Streamlit app:
+3. Verify Python syntax, artifact loading, and launch the Streamlit app:
 
 ```bash
 python -m py_compile app/app.py
+python scripts/verify_artifacts.py
 streamlit run app/app.py
 ```
 
